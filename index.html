@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THAI-X-FEST Granollers</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { font-family:'Montserrat', sans-serif; background:#0d0d0d; color:#fff; overflow-x:hidden; scroll-behavior: smooth; }
+
+  section { min-height:100vh; padding:80px 20px; text-align:center; position:relative; }
+
+  /* Fondo luces */
+  .ring-lights {
+    position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:hidden;
+  }
+  .light { position:absolute; width:10px; height:10px; border-radius:50%; background:#00ffea; opacity:0.2; animation:moveLight linear infinite; }
+  @keyframes moveLight {
+    0% { transform:translateY(0) translateX(0) scale(0.5); opacity:0.2; }
+    50% { transform:translateY(50vh) translateX(20vw) scale(1); opacity:0.6; }
+    100% { transform:translateY(100vh) translateX(-20vw) scale(0.5); opacity:0; }
+  }
+
+  /* Portada */
+  #portada { display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(135deg,#1a1a1a,#0d0d0d); }
+  #portada::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:url('IMATGE_AQUI') center/cover no-repeat; opacity:0.3; z-index:0; }
+  #portada h1 { font-family:'Oswald',sans-serif; font-size:4rem; color:#ff3c3c; text-shadow:0 0 20px #ff3c3c,0 0 40px #ff3c3c,0 0 60px #ff3c3c; z-index:2; }
+  #portada p { font-size:1.5rem; margin-top:20px; color:#fff; text-shadow:0 0 10px #00ffea; z-index:2; }
+
+  /* Contador */
+  #countdown { margin-top:30px; padding:15px 30px; border:2px solid #00ffea; border-radius:15px; display:inline-block; font-family:'Oswald',sans-serif; font-size:1.8rem; color:#00ffea; text-shadow:0 0 10px #00ffea; }
+
+  /* Botones */
+  .btn { margin-top:40px; display:inline-block; padding:16px 40px; font-weight:700; text-decoration:none; border-radius:50px; position:relative; cursor:pointer; transition:0.3s; overflow:hidden; border:2px solid #00ffea; }
+  .btn::before { content:""; position:absolute; top:0; left:-100%; width:100%; height:100%; background:rgba(0,255,234,0.2); transition:0.3s; }
+  .btn:hover::before { left:0; }
+
+  #portada .btn { background:#ff3c3c; color:#000; border:none; }
+  #portada .btn:hover { background:#ff1a1a; }
+
+  .btn.neon { color:#fff; border:2px solid #00ffea; }
+  .btn.neon:hover { transform:scale(1.1); }
+
+  h2 { font-family:'Oswald',sans-serif; font-size:2.8rem; color:#00ffea; margin-bottom:20px; text-shadow:0 0 10px #00ffea; }
+  p { font-size:1.2rem; line-height:1.7; max-width:800px; margin:auto; margin-bottom:30px; }
+  .details { max-width:800px; margin:auto; text-align:left; background:#1a1a1a; padding:30px; border-radius:15px; }
+  .details h3 { color:#ff3c3c; margin-bottom:10px; font-family:'Oswald',sans-serif; }
+  .details ul { list-style:none; padding-left:0; }
+  .details li { margin-bottom:10px; font-size:1.1rem; }
+
+  
+/* PRECIOS */
+
+.pricing{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+  margin-top:40px;
+}
+
+.price-card{
+  background:#1a1a1a;
+  padding:40px;
+  border-radius:20px;
+  width:280px;
+  text-align:center;
+  transition:0.4s;
+  border:2px solid #333;
+}
+
+.price-card:hover{
+  transform:scale(1.07);
+  box-shadow:0 0 25px #00ffea;
+}
+
+.price-card h3{
+  font-family:'Oswald',sans-serif;
+  font-size:1.8rem;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:3.5rem;
+  font-family:'Oswald',sans-serif;
+  color:#ff3c3c;
+  text-shadow:0 0 15px #ff3c3c;
+  margin-bottom:15px;
+}
+
+.price-card p{
+  font-size:1rem;
+  margin:5px 0;
+}
+
+.price-card.main{
+  border:2px solid #ff3c3c;
+  box-shadow:0 0 20px #ff3c3c;
+}
+
+.price-card.free{
+  border:2px solid #00ffea;
+}
+
+footer { text-align:center; padding:20px; background:#111; color:#aaa; }
+
+  .hit { position:absolute; width:30px; height:30px; border-radius:50%; background:rgba(255,60,60,0.7); box-shadow:0 0 15px rgba(255,60,60,0.9); animation:hitAnim 0.8s forwards; pointer-events:none; }
+  @keyframes hitAnim { 0%{transform:scale(0); opacity:1;} 50%{transform:scale(1.5) translate(30px,-30px); opacity:0.8;} 100%{transform:scale(0); opacity:0;} }
+</style>
+</head>
+<body>
+
+<div class="ring-lights" id="lights"></div>
+
+<section id="portada">
+  <h1>THAI-X-FEST</h1>
+  <p>21 – 23 de desembre | Acció i Nadal!</p>
+  <div id="countdown"></div>
+  <button class="btn" data-target="info">Descobreix la Velada</button>
+</section>
+
+<section id="info">
+  <h2>Sobre la Velada</h2>
+  <p>Et convidem a gaudir d’una velada única de Muay Thai en el cor de Granollers. El nostre objectiu és apropar a la gent a la ciutat, gaudir de combats emocionants i, al mateix temps, donar suport al comerç local.</p>
+  <p>Cada lluitador representarà una botiga, bar o comerç de Granollers, i els assistents tindran l’oportunitat de rebre descomptes especials gràcies a la nostra ruleta gegant. En arribar a l’esdeveniment, es girarà la ruleta amb els noms dels comerços participants i la botiga que et toqui serà la que et doni el teu descompte. ¡Diversió i sorpreses assegurades! 🎉</p>
+  <button class="btn neon" data-target="preus">Veure Preus</button>
+</section>
+
+
+<section id="preus">
+  <h2>Preus</h2>
+
+  <div class="pricing">
+
+    <div class="price-card main">
+      <h3>Entrada General</h3>
+      <div class="price">10€</div>
+      <p>Cadira al costat del ring</p>
+      <p>Descompte en una botiga de Gran Centre</p>
+    </div>
+
+    <div class="price-card free">
+      <h3>Zona Gratis</h3>
+      <div class="price">0€</div>
+      <p>Vista dels combats des de darrere</p>
+      <p>Sense cadira ni descomptes</p>
+    </div>
+
+  </div>
+
+  <button class="btn neon" data-target="portada">Torna a Inici</button>
+</section>
+
+
+<footer>
+  © 2025 THAI-X-FEST Granollers. Tots els drets reservats.
+</footer>
+
+<script>
+  // Botones funcionan con scrollIntoView
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      const targetSection = document.getElementById(targetId);
+      if(targetSection){
+        targetSection.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  });
+
+  // Fondo luces
+  const lightsContainer = document.getElementById('lights');
+  for(let i=0;i<50;i++){
+    const light=document.createElement('div');
+    light.className='light';
+    light.style.top=Math.random()*100+'%';
+    light.style.left=Math.random()*100+'%';
+    light.style.animationDuration=(5+Math.random()*5)+'s';
+    light.style.width=(5+Math.random()*5)+'px';
+    light.style.height=light.style.width;
+    lightsContainer.appendChild(light);
+  }
+
+  // Golpes animados
+  setInterval(()=>{
+    const hit=document.createElement('div');
+    hit.className='hit';
+    hit.style.top=(Math.random()*window.innerHeight)+'px';
+    hit.style.left=(Math.random()*window.innerWidth)+'px';
+    document.body.appendChild(hit);
+    setTimeout(()=>hit.remove(),800);
+  },700);
+
+  // Contador
+  const countdown = document.getElementById('countdown');
+  const eventDate = new Date('December 21, 2026 18:00:00').getTime();
+  setInterval(()=>{
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance % (1000*60))/1000);
+    countdown.textContent = `Inici en: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+  },1000);
+</script>
+
+</body>
+</html>
